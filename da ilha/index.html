@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Barbearia da Ilha | Estilo Lendário</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#C21D28',
+                            blue: '#0F7699',
+                            black: '#050505',
+                            card: '#0a0a0a',
+                            gray: '#1A1A1D',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'], 
+                        serif: ['Playfair Display', 'serif'], 
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(194, 29, 40, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&family=Playfair+Display:wght@400;600;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .cinematic-image {
+            transform: scale(1.15);
+            filter: brightness(0.6) blur(2px);
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        #fundador.reveal.active .cinematic-image {
+            transform: scale(1);
+            filter: brightness(1) blur(0);
+        }
+        .stagger-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        #fundador.reveal.active .stagger-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #fundador.reveal.active .stagger-1 { transition-delay: 0.2s; }
+        #fundador.reveal.active .stagger-2 { transition-delay: 0.4s; }
+        #fundador.reveal.active .stagger-3 { transition-delay: 0.6s; }
+        #fundador.reveal.active .stagger-4 { transition-delay: 0.8s; }
+        #fundador.reveal.active .stagger-5 { transition-delay: 1.0s; }
+        .grow-line {
+            width: 0;
+            transition: width 1s ease-out 0.3s;
+        }
+        #fundador.reveal.active .grow-line {
+            width: 3rem;
+        }
+    </style>
+</head>
+<body class="bg-brand-black text-gray-200 antialiased overflow-x-hidden selection:bg-brand-red selection:text-white">
+
+    <nav id="navbar" class="fixed w-full z-50 py-4 transition-all duration-300 border-b border-white/5 bg-brand-black/90 backdrop-blur-md">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <a href="#" class="flex items-center z-50 relative group">
+                <img src="assets/img/logo.png" 
+                     alt="Barbearia da Ilha" 
+                     class="h-14 lg:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+            </a>
+            
+            <div class="hidden lg:flex space-x-10 text-xs font-bold tracking-[0.2em] uppercase text-gray-400">
+                <a href="#servicos" class="hover:text-white transition-colors relative group">Protocolos</a>
+                <a href="#ambiente" class="hover:text-white transition-colors relative group">O Espaço</a>
+                <a href="#equipe" class="hover:text-white transition-colors relative group">Profissionais</a>
+                <a href="#fundador" class="hover:text-white transition-colors relative group">Sobre</a>
+            </div>
+
+            <div class="flex items-center gap-4 z-50 relative">
+                <a href="https://wa.me/5527998463879" class="hidden md:inline-block bg-white text-brand-black px-6 py-2 lg:px-8 lg:py-3 rounded-sm font-bold uppercase text-[10px] tracking-widest hover:bg-brand-red hover:text-white transition-all duration-300 shadow-glow">
+                    Agendar
+                </a>
+                <button class="lg:hidden text-white text-2xl p-2 focus:outline-none" id="menu-btn"><i class="fa-solid fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-brand-black/98 z-40 transform translate-x-full transition-transform duration-500 flex flex-col items-center justify-center space-y-8 backdrop-blur-xl">
+        <button class="absolute top-6 right-6 text-white text-4xl p-4" id="close-menu-btn"><i class="fa-solid fa-xmark"></i></button>
+        <a href="#servicos" class="mobile-link text-3xl font-serif text-white hover:text-brand-red">Protocolos</a>
+        <a href="#ambiente" class="mobile-link text-3xl font-serif text-white hover:text-brand-red">O Espaço</a>
+        <a href="#equipe" class="mobile-link text-3xl font-serif text-white hover:text-brand-red">Equipe</a>
+        <a href="#fundador" class="mobile-link text-3xl font-serif text-white hover:text-brand-red">Sobre</a>
+        <a href="https://wa.me/5527998463879" class="mt-8 bg-brand-red text-white px-10 py-4 rounded-sm font-bold uppercase tracking-widest text-xs">Agendar Agora</a>
+    </div>
+
+    <section class="relative h-[100dvh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80" class="w-full h-full object-cover opacity-40 animate-slow-zoom" alt="Barbearia fundo">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/50 to-transparent"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 mt-10 w-full max-w-4xl">
+            <p class="text-brand-blue font-bold uppercase tracking-[0.3em] mb-4 text-[10px] md:text-sm reveal">Vitória • Espírito Santo</p>
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-medium text-white mb-6 reveal delay-100 leading-tight">
+                ESTILO <br> 
+                <span class="text-gradient-animated font-bold">LENDÁRIO</span>
+            </h1>
+            <p class="text-gray-300 text-sm md:text-lg font-light max-w-lg mx-auto mb-8 reveal delay-200 px-4">
+                Cortes de precisão e ambiente premium. A experiência definitiva na Ilha.
+            </p>
+            <div class="reveal delay-300">
+                <a href="#servicos" class="text-white border-b border-brand-red pb-1 text-[10px] md:text-xs uppercase tracking-widest hover:text-brand-red transition-colors">Conheça nossos protocolos</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 w-full flex flex-col items-center justify-center gap-2 z-20 opacity-50 animate-bounce pointer-events-none">
+            <span class="text-[10px] uppercase tracking-widest text-white">Scroll</span>
+            <i class="fa-solid fa-chevron-down text-xs text-white"></i>
+        </div>
+    </section>
+
+    <section id="servicos" class="py-16 md:py-24 bg-brand-black relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-row justify-between items-end mb-10 md:mb-16 reveal">
+                <div>
+                    <span class="text-brand-blue font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mb-2 block">Serviços Premium</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white">Protocolos</h2>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <button id="scrollLeft" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-brand-black transition-all">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button id="scrollRight" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-brand-black transition-all">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="servicesContainer" class="flex overflow-x-auto gap-4 md:gap-8 pb-12 hide-scroll-bar snap-x snap-mandatory px-2 -mx-4 md:mx-0 pl-6 md:pl-0">
+                <div class="min-w-[280px] md:min-w-[380px] bg-brand-card rounded-xl overflow-hidden snap-center border border-white/5 shadow-lg group reveal delay-100">
+                    <div class="h-[200px] md:h-[240px] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" alt="Corte">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-xl md:text-2xl font-serif text-white mb-2">Corte & Visagismo</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light h-12 md:h-16 line-clamp-3">Consultoria de imagem completa. Analisamos sua estrutura óssea para esculpir o corte perfeito.</p>
+                        <a href="https://wa.me/5527998463879" class="text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Agendar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="min-w-[280px] md:min-w-[380px] bg-brand-card rounded-xl overflow-hidden snap-center border border-white/5 shadow-lg group reveal delay-200">
+                    <div class="h-[200px] md:h-[240px] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" alt="Barba">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-xl md:text-2xl font-serif text-white mb-2">Ritual de Barba</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light h-12 md:h-16 line-clamp-3">Toalha quente, óleos essenciais raros e massagem facial relaxante.</p>
+                        <a href="https://wa.me/5527998463879" class="text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Agendar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="min-w-[280px] md:min-w-[380px] bg-brand-card rounded-xl overflow-hidden snap-center border border-white/5 shadow-lg group reveal delay-300">
+                    <div class="h-[200px] md:h-[240px] overflow-hidden relative">
+                        <img src="https://images.pexels.com/photos/3998419/pexels-photo-3998419.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" alt="Protocolo">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-xl md:text-2xl font-serif text-white mb-2">Protocolo Ilha</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light h-12 md:h-16 line-clamp-3">A experiência definitiva. Cabelo, barba e sobrancelha com acabamento premium.</p>
+                        <a href="https://wa.me/5527998463879" class="text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Agendar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="min-w-[280px] md:min-w-[380px] bg-brand-card rounded-xl overflow-hidden snap-center border border-white/5 shadow-lg group reveal delay-400">
+                    <div class="h-[200px] md:h-[240px] overflow-hidden relative">
+                        <img src="https://images.pexels.com/photos/2076932/pexels-photo-2076932.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" alt="Camuflagem">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-xl md:text-2xl font-serif text-white mb-2">Camuflagem & Cor</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light h-12 md:h-16 line-clamp-3">Disfarce natural de fios brancos ou pigmentação de barba para um visual denso.</p>
+                        <a href="https://wa.me/5527998463879" class="text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Agendar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="min-w-[280px] md:min-w-[380px] bg-brand-card rounded-xl overflow-hidden snap-center border border-white/5 shadow-lg group reveal" style="transition-delay: 500ms;">
+                    <div class="h-[200px] md:h-[240px] overflow-hidden relative">
+                        <img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=800" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-110" alt="Acabamento">
+                    </div>
+                    <div class="p-6 md:p-8">
+                        <h3 class="text-xl md:text-2xl font-serif text-white mb-2">Acabamento Premium</h3>
+                        <p class="text-gray-400 text-xs md:text-sm leading-relaxed mb-6 font-light h-12 md:h-16 line-clamp-3">Sobrancelha na navalha, limpeza de pele facial e finalização com pomadas matte.</p>
+                        <a href="https://wa.me/5527998463879" class="text-[10px] font-bold uppercase tracking-widest text-white group-hover:text-brand-red transition-colors flex items-center gap-2">
+                            Agendar <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ambiente" class="py-16 md:py-24 bg-brand-gray relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center justify-center">
+                
+                <div class="w-full lg:w-2/5 reveal">
+                    <span class="text-brand-red font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs mb-4 block">Atmosfera</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white mb-6 leading-tight">Refúgio de<br> Sofisticação.</h2>
+                    <p class="text-gray-400 leading-relaxed mb-8 text-sm md:text-lg font-light">
+                        Projetamos cada metro quadrado para ser uma extensão do seu estilo de vida. Um ambiente privativo, com design industrial de luxo.
+                    </p>
+                    <ul class="space-y-4 text-xs md:text-sm text-gray-300 font-medium">
+                        <li class="flex items-center gap-4"><i class="fa-solid fa-check text-brand-red"></i> Cerveja Artesanal & Café</li>
+                        <li class="flex items-center gap-4"><i class="fa-solid fa-check text-brand-red"></i> Wi-Fi & Lounge</li>
+                        <li class="flex items-center gap-4"><i class="fa-solid fa-check text-brand-red"></i> Estacionamento Privativo</li>
+                    </ul>
+                </div>
+                
+                <div class="w-full lg:w-3/5 grid grid-cols-2 gap-4 h-[400px] lg:h-[500px] reveal delay-200">
+                    
+                    <div class="relative w-full h-full rounded-lg overflow-hidden border border-white/5 group">
+                        <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                            <source src="assets/img/story.mp4" type="video/mp4">
+                            Seu navegador não suporta vídeos.
+                        </video>
+                        <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-all duration-500 pointer-events-none"></div>
+                    </div>
+
+                    <div class="grid grid-rows-2 gap-4 h-full">
+                         <div class="relative w-full h-full rounded-lg overflow-hidden border border-white/5">
+                             <img src="assets/img/interior.jpg" class="w-full h-full object-cover" alt="Interior Barbearia">
+                         </div>
+                         <div class="relative w-full h-full rounded-lg overflow-hidden border border-white/5">
+                             <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover" alt="Detalhe Lounge">
+                         </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="equipe" class="py-16 md:py-24 bg-brand-black relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 md:mb-20 reveal">
+                <h2 class="font-serif text-3xl md:text-5xl text-white mb-4">Nossos Artistas</h2>
+                <div class="w-16 h-[2px] bg-brand-red mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:h-[600px] gap-6 lg:gap-0 lg:overflow-hidden lg:rounded-3xl lg:border border-white/5 reveal delay-200">
+                
+                <div class="relative w-full lg:flex-1 h-[400px] lg:h-auto rounded-xl lg:rounded-none overflow-hidden group lg:hover:flex-[3] transition-all duration-500 border border-white/5 lg:border-0 lg:border-r">
+                    <img src="assets/img/pena.jpg" 
+                         class="absolute inset-0 w-full h-full object-cover transition-all duration-700 lg:grayscale lg:group-hover:grayscale-0 group-hover:scale-105" alt="Gustavo">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 lg:opacity-80 lg:group-hover:opacity-40 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 lg:bottom-0 lg:left-0 lg:p-10 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+                        <div class="hidden lg:block w-12 h-[2px] bg-brand-red mb-4"></div>
+                        <h4 class="text-white font-serif text-2xl lg:text-4xl mb-1">Gustavo Pena</h4>
+                        <p class="text-brand-blue text-xs uppercase tracking-widest font-bold">Master Barber</p>
+                    </div>
+                    <div class="hidden lg:block absolute bottom-20 left-1/2 -translate-x-1/2 rotate-[-90deg] whitespace-nowrap opacity-100 group-hover:opacity-0 transition-all duration-300">
+                        <h3 class="text-white font-serif text-xl tracking-wider">Gustavo P.</h3>
+                    </div>
+                </div>
+
+                <div class="relative w-full lg:flex-1 h-[400px] lg:h-auto rounded-xl lg:rounded-none overflow-hidden group lg:hover:flex-[3] transition-all duration-500 border border-white/5 lg:border-0 lg:border-r">
+                    <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover transition-all duration-700 lg:grayscale lg:group-hover:grayscale-0 group-hover:scale-105" alt="Saul">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 lg:opacity-80 lg:group-hover:opacity-40 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 lg:bottom-0 lg:left-0 lg:p-10 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+                        <div class="hidden lg:block w-12 h-[2px] bg-brand-blue mb-4"></div>
+                        <h4 class="text-white font-serif text-2xl lg:text-4xl mb-1">Saul Monteiro</h4>
+                        <p class="text-gray-400 text-xs uppercase tracking-widest font-bold">Barber Expert</p>
+                    </div>
+                    <div class="hidden lg:block absolute bottom-20 left-1/2 -translate-x-1/2 rotate-[-90deg] whitespace-nowrap opacity-100 group-hover:opacity-0 transition-all duration-300">
+                        <h3 class="text-white font-serif text-xl tracking-wider">Saul M.</h3>
+                    </div>
+                </div>
+
+                <div class="relative w-full lg:flex-1 h-[400px] lg:h-auto rounded-xl lg:rounded-none overflow-hidden group lg:hover:flex-[3] transition-all duration-500 border border-white/5 lg:border-0 lg:border-r">
+                    <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover transition-all duration-700 lg:grayscale lg:group-hover:grayscale-0 group-hover:scale-105" alt="Gustavo M">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 lg:opacity-80 lg:group-hover:opacity-40 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 lg:bottom-0 lg:left-0 lg:p-10 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+                        <div class="hidden lg:block w-12 h-[2px] bg-brand-red mb-4"></div>
+                        <h4 class="text-white font-serif text-2xl lg:text-4xl mb-1">Gustavo M.</h4>
+                        <p class="text-gray-400 text-xs uppercase tracking-widest font-bold">Barber Expert</p>
+                    </div>
+                    <div class="hidden lg:block absolute bottom-20 left-1/2 -translate-x-1/2 rotate-[-90deg] whitespace-nowrap opacity-100 group-hover:opacity-0 transition-all duration-300">
+                        <h3 class="text-white font-serif text-xl tracking-wider">Gustavo M.</h3>
+                    </div>
+                </div>
+
+                <div class="relative w-full lg:flex-1 h-[400px] lg:h-auto rounded-xl lg:rounded-none overflow-hidden group lg:hover:flex-[3] transition-all duration-500 border border-white/5 lg:border-0 lg:border-r">
+                    <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover transition-all duration-700 lg:grayscale lg:group-hover:grayscale-0 group-hover:scale-105" alt="Lucas">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 lg:opacity-80 lg:group-hover:opacity-40 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 lg:bottom-0 lg:left-0 lg:p-10 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+                        <div class="hidden lg:block w-12 h-[2px] bg-brand-blue mb-4"></div>
+                        <h4 class="text-white font-serif text-2xl lg:text-4xl mb-1">Lucas N.</h4>
+                        <p class="text-gray-400 text-xs uppercase tracking-widest font-bold">Barber Expert</p>
+                    </div>
+                    <div class="hidden lg:block absolute bottom-20 left-1/2 -translate-x-1/2 rotate-[-90deg] whitespace-nowrap opacity-100 group-hover:opacity-0 transition-all duration-300">
+                        <h3 class="text-white font-serif text-xl tracking-wider">Lucas N.</h3>
+                    </div>
+                </div>
+
+                <div class="relative w-full lg:flex-1 h-[400px] lg:h-auto rounded-xl lg:rounded-none overflow-hidden group lg:hover:flex-[3] transition-all duration-500 border border-white/5 lg:border-0">
+                    <img src="assets/img/erick.jpg" 
+                         class="absolute inset-0 w-full h-full object-cover transition-all duration-700 lg:grayscale lg:group-hover:grayscale-0 group-hover:scale-105" alt="Eryck">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90 lg:opacity-80 lg:group-hover:opacity-40 transition-opacity"></div>
+                    <div class="absolute bottom-6 left-6 lg:bottom-0 lg:left-0 lg:p-10 lg:opacity-0 lg:group-hover:opacity-100 lg:translate-y-4 lg:group-hover:translate-y-0 transition-all duration-500">
+                        <div class="hidden lg:block w-12 h-[2px] bg-brand-red mb-4"></div>
+                        <h4 class="text-white font-serif text-2xl lg:text-4xl mb-1">Eryck</h4>
+                        <p class="text-gray-400 text-xs uppercase tracking-widest font-bold">Barber Expert</p>
+                    </div>
+                    <div class="hidden lg:block absolute bottom-20 left-1/2 -translate-x-1/2 rotate-[-90deg] whitespace-nowrap opacity-100 group-hover:opacity-0 transition-all duration-300">
+                        <h3 class="text-white font-serif text-xl tracking-wider">Eryck</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fundador" class="py-16 md:py-32 bg-brand-black relative overflow-hidden reveal">
+        <div class="absolute top-0 right-0 opacity-[0.03] pointer-events-none select-none">
+            <span class="text-[200px] md:text-[300px] font-serif font-bold text-white leading-none">G</span>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="relative bg-brand-card rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl border border-white/5 flex flex-col lg:flex-row">
+                
+                <div class="relative w-full lg:w-[45%] h-[400px] lg:h-auto overflow-hidden">
+                    <img src="assets/img/genilson.jpg" 
+                         class="cinematic-image absolute inset-0 w-full h-full object-cover" alt="Genilson">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-card via-transparent to-transparent lg:hidden"></div>
+                </div>
+
+                <div class="relative w-full lg:w-[55%] p-8 md:p-16 flex flex-col justify-center bg-brand-card">
+                    
+                    <div class="flex items-center gap-4 mb-4 md:mb-6 stagger-item stagger-1">
+                        <div class="w-12 h-[2px] bg-brand-red grow-line"></div>
+                        <span class="text-brand-blue font-bold uppercase tracking-[0.3em] text-[10px] md:text-xs">O Visionário</span>
+                    </div>
+
+                    <h2 class="font-serif text-4xl md:text-6xl text-white mb-6 md:mb-8 leading-none stagger-item stagger-2">
+                        Genilson <br>
+                        <span class="italic text-gray-500 font-light">& O Legado.</span>
+                    </h2>
+
+                    <div class="relative mb-8 md:mb-10 stagger-item stagger-3">
+                        <i class="fa-solid fa-quote-left text-brand-red text-2xl md:text-3xl mb-4 block opacity-50"></i>
+                        <p class="text-gray-300 text-sm md:text-lg leading-relaxed font-light italic pl-0">
+                            "Não criamos apenas cortes, forjamos confiança. A Barbearia da Ilha é a materialização de uma visão: elevar a autoestima do homem capixaba ao nível da arte."
+                        </p>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-6 pt-6 border-t border-white/10 stagger-item stagger-4">
+                        <div class="flex gap-6 md:gap-10">
+                            <div>
+                                <span class="block text-2xl md:text-4xl font-serif text-white font-bold mb-1">10<span class="text-brand-red text-xl md:text-2xl">+</span></span>
+                                <span class="text-[8px] md:text-[10px] text-gray-500 uppercase tracking-widest font-bold">Anos</span>
+                            </div>
+                            <div>
+                                <span class="block text-2xl md:text-4xl font-serif text-white font-bold mb-1">15k<span class="text-brand-red text-xl md:text-2xl">+</span></span>
+                                <span class="text-[8px] md:text-[10px] text-gray-500 uppercase tracking-widest font-bold">Clientes</span>
+                            </div>
+                        </div>
+                        <div class="text-right stagger-item stagger-5">
+                            <span class="font-['Great_Vibes'] text-3xl md:text-5xl text-white/80 rotate-[-5deg] block">Genilson P.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 md:py-20 bg-brand-black border-y border-white/5 overflow-hidden">
+        <div class="container mx-auto px-6 mb-10 text-center reveal">
+            <h2 class="font-serif text-3xl md:text-4xl text-white">Reconhecimento</h2>
+        </div>
+
+        <div class="relative w-full overflow-hidden fade-sides">
+            <div class="flex animate-marquee w-max hover:pause">
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-red mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Impecável. Do café expresso na chegada ao acabamento na navalha. O Genilson elevou o nível."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Roberto A.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-blue mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"O ambiente é surreal. O Saul acertou meu corte como ninguém antes."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Dr. André C.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-red mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Consistência incrível. Não troco a Barbearia da Ilha por nada."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Matheus G.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-blue mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Melhor atendimento da região. Profissionais extremamente qualificados."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Lucas P.</p>
+                </div>
+
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-red mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Impecável. Do café expresso na chegada ao acabamento na navalha. O Genilson elevou o nível."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Roberto A.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-blue mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"O ambiente é surreal. O Saul acertou meu corte como ninguém antes."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Dr. André C.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-red mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Consistência incrível. Não troco a Barbearia da Ilha por nada."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Matheus G.</p>
+                </div>
+                <div class="w-[300px] md:w-[400px] mx-4 bg-brand-card p-6 md:p-8 rounded-xl border border-white/5">
+                    <div class="flex gap-1 text-brand-blue mb-4 text-xs"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="text-gray-300 italic mb-4 text-sm font-light h-16 md:h-auto">"Melhor atendimento da região. Profissionais extremamente qualificados."</p>
+                    <p class="text-white font-bold text-xs uppercase tracking-wider">Lucas P.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="relative bg-brand-black pt-16 md:pt-24 pb-8 overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 md:gap-16 mb-16 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <span class="text-brand-red font-bold uppercase tracking-[0.2em] text-xs mb-4 block">Destino</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-white mb-8">Onde o Estilo<br> Acontece.</h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4 md:gap-6 group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-brand-red text-lg group-hover:bg-brand-red group-hover:text-white transition-all">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-base md:text-lg mb-1">Ilha de Santa Maria</h4>
+                                <p class="text-gray-400 font-light text-xs md:text-sm">Rua Maria de Lurdes Garcia, 235<br>Vitória, Espírito Santo</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 md:gap-6 group">
+                            <div class="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-brand-blue text-lg group-hover:bg-brand-blue group-hover:text-white transition-all">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-serif text-base md:text-lg mb-1">Contato VIP</h4>
+                                <a href="https://wa.me/5527998463879" class="text-gray-400 hover:text-white transition-colors font-light text-base md:text-lg block">(27) 99846-3879</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2 h-[300px] md:h-[450px] w-full rounded-xl overflow-hidden shadow-2xl reveal relative">
+                     <iframe class="w-full h-full grayscale invert brightness-90 contrast-125" src="https://maps.google.com/maps?q=Rua+Maria+de+Lurdes+Garcia,+235+-+Vitoria,+ES&t=&z=16&ie=UTF8&iwloc=&output=embed" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] uppercase tracking-[0.2em] text-gray-600 font-bold">
+                <p>© 2026 Barbearia da Ilha.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5527998463879" target="_blank" class="whatsapp-float">
+        <i class="fa-brands fa-whatsapp text-2xl md:text-3xl"></i>
+    </a>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
